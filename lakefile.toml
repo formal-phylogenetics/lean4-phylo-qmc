@@ -1,0 +1,28 @@
+name = "PhyloQmc"
+version = "0.1.0"
+keywords = ["math", "phylogenetics"]
+description = "What only the formalizations of the papers on Quartet MaxCut and the methods built on it share: the quartet graph of good and bad edges, the four cases of a quartet after a split, and the subproblems with an artificial taxon and their join"
+defaultTargets = ["PhyloQmc"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+maxSynthPendingDepth = 3
+
+# The root of the collection: the shared library of phylogenetics. Of the libraries of the hubs above
+# this one (lean4-phylo-combinatorics, lean4-phylo-species-tree, lean4-phylo-network), the library
+# requires only those its code imports (lean4-phylogenetics, docs/CONVENTIONS.md, Section 1).
+[[require]]
+name = "Phylogenetics"
+git = "https://github.com/formal-phylogenetics/lean4-phylogenetics"
+rev = "20f36114cc17a2e4a40c12185693c7ceef19c1ce"
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.0-rc1"
+
+# Every module of this repository is under PhyloQmc/ (lean4-phylogenetics, docs/CONVENTIONS.md).
+[[lean_lib]]
+name = "PhyloQmc"
+globs = ["PhyloQmc.*"]
